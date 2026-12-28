@@ -193,7 +193,23 @@ python radar_integrated.py
 The dashboard receives PX4 telemetry separately from the synthetic radar target simulation.
 
 ## Project Visuals
+### PX4 SITL — Gazebo Harmonic
 
+Gazebo Harmonic simulation environment running the PX4 X500 vehicle model in a virtual world.
+
+![PX4 SITL running in Gazebo Harmonic](docs/images/gazebo-px4-sitl.png)
+
+### Synthetic Radar — Range-Doppler Analysis
+
+Synthetic radar processing visualization showing detected echoes in the range-Doppler map and the corresponding average range profile.
+
+![Synthetic radar range-Doppler analysis](docs/images/synthetic-radar-range-doppler.png)
+
+### Offline Interception Scenario Simulator
+
+Educational offline scenario assessment interface demonstrating synthetic track status, eligibility checks, and simulated outcomes. No physical control or real-world interception is performed.
+
+![Offline interception scenario simulator](docs/images/offline-scenario-simulator.png)
 ### Integrated PX4 SITL and Synthetic Radar Dashboard
 
 The dashboard combines PX4 SITL telemetry with synthetic radar detections, multi-target tracking, educational IFF classification, security monitoring, and offline scenario assessment. QGroundControl is shown alongside the dashboard.
