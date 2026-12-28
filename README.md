@@ -1,139 +1,315 @@
 # Integrated AI-Based Counter-UAS Radar Simulation
 
+**A laptop-based research and simulation platform combining synthetic radar processing, multi-target tracking, PX4 SITL telemetry, ASTERIX communication, and defensive security testing.**
+
 ## Project Overview
 
-This project develops a laptop-based Counter-Unmanned Aircraft System (C-UAS) simulation combining synthetic radar processing, multi-target tracking, simulated identification, PX4 Software-in-the-Loop (SITL) telemetry, ASTERIX message encoding, and communication security demonstrations.
+This project explores the software architecture of a Counter-Unmanned Aircraft System (C-UAS) through an integrated, laptop-based simulation environment.
 
-The project is intended for academic research, simulation, and defensive software testing. It does not control or neutralize real aircraft.
+The platform combines synthetic radar signal processing, target detection and tracking, educational IFF-style identification, PX4 Software-in-the-Loop (SITL) telemetry, selected ASTERIX message encoding and decoding, and defensive communication-security demonstrations.
 
-## Main Features
+The primary software integration brings together the radar simulation and PX4 SITL components. Separate hardware demonstrations are documented as independent project components.
 
-- Synthetic radar signal generation and processing.
+**Project scope:** Academic research, simulation, and defensive software testing. The platform does not control, interfere with, or physically neutralize real aircraft.
+
+## Key Features
+
+- Synthetic radar signal generation with simulated echoes, noise, and clutter.
+- Matched-filter-based range processing and Doppler analysis.
 - Simulated target detection and range estimation.
-- Multi-target tracking using an alpha-beta tracking approach.
-- Educational IFF-style FRIEND, UNKNOWN, and UNTRUSTED classification.
+- Multi-target tracking using an alpha-beta filtering approach.
+- Educational FRIEND, UNKNOWN, and UNTRUSTED target classifications.
 - PX4 SITL telemetry integration through MAVLink.
 - Integrated Python radar monitoring dashboard.
-- Limited ASTERIX CAT048 and CAT062 encoding and decoding.
-- UDP communication between simulated components.
-- HMAC-based message integrity demonstration.
-- Replay detection using sequence numbers.
+- Selected ASTERIX CAT048 and CAT062 message encoding and decoding.
+- Local UDP communication between software components.
+- HMAC-SHA256 message-integrity demonstration.
+- Sequence-number-based replay detection.
 - Unexpected MAVLink source-ID monitoring.
-- Simulated packet omission, delay, corruption, and replay tests.
-- Offline interception geometry and outcome simulation.
-- Wireshark packet capture and analysis.
+- Offline packet omission, delay, corruption, and replay tests.
+- Offline interception geometry and scenario-outcome simulation.
+- Wireshark packet capture and communication analysis.
+
+## System Architecture
+
+The integrated software platform consists of the following main components:
+
+1. **Synthetic Radar Engine:** Generates simulated radar signals and performs signal processing and detection.
+2. **Target Tracking Engine:** Maintains simulated tracks using an alpha-beta filtering approach.
+3. **IFF-Style Identification:** Assigns educational simulated identification labels.
+4. **PX4 SITL Integration:** Receives simulated flight telemetry through MAVLink.
+5. **Integrated Dashboard:** Presents radar detections, tracks, identification, telemetry, and simulation status.
+6. **ASTERIX Communication Layer:** Encodes and decodes selected CAT048 and CAT062 data items.
+7. **Communication Security Demonstration:** Uses HMAC verification and sequence numbers to demonstrate message-integrity and replay checks.
+8. **Offline Scenario Simulator:** Evaluates simulated interception scenarios mathematically without controlling physical systems.
+
+### Architecture Diagram
+
+```mermaid
+flowchart TD
+    A[Synthetic Radar Engine] --> B[Target Detection]
+    B --> C[Multi-Target Tracker]
+    C --> D[Simulated IFF]
+    C --> E[ASTERIX CAT062]
+    A --> F[ASTERIX CAT048]
+    G[PX4 SITL] --> H[MAVLink Telemetry]
+    H --> I[Integrated Dashboard]
+    D --> I
+    C --> I
+    F --> J[UDP Communication]
+    E --> J
+    J --> K[HMAC and Replay Tests]
+    K --> L[Wireshark Analysis]
+    I --> M[Offline Scenario Simulation]
+```
+
+### Project Integration Scope
+
+The main software integration combines Projects 2 and 3.
+
+- **Project 2:** Synthetic radar processing, target tracking, IFF-style identification, ASTERIX communication, and security demonstrations.
+- **Project 3:** PX4 SITL, MAVLink telemetry, dashboard integration, and network analysis.
+- **Project 1:** Separate AI-based drone-detection hardware demonstration.
+- **Project 4:** Separate ESP32 and nRF24L01 communication hardware demonstration.
+
+Projects 1 and 4 are independent hardware demonstrations and are not physically connected to the laptop-based software platform.
 
 ## Technologies Used
 
-- Python 3.12
-- NumPy
-- Matplotlib
-- pymavlink
-- PX4 SITL
-- Gazebo Harmonic
-- QGroundControl
-- Ubuntu 24.04 through WSL 2
-- Docker Desktop
-- Wireshark
-- UDP sockets
-- HMAC-SHA256
-
-## Project Architecture
-
-The software integration consists of:
-
-1. Synthetic radar engine.
-2. Target tracking engine.
-3. IFF-style identification module.
-4. PX4 SITL and MAVLink telemetry.
-5. Integrated radar monitoring dashboard.
-6. ASTERIX CAT048 and CAT062 communication layer.
-7. HMAC message integrity and replay-detection demonstration.
-8. Offline interception simulation.
-
-Projects 1 and 4 are separate hardware demonstrations. They are not physically integrated into the laptop-based software system.
+| Technology | Purpose |
+|---|---|
+| Python 3.12 | Application development |
+| NumPy | Numerical and signal processing |
+| Matplotlib | Radar visualization |
+| pymavlink | MAVLink communication |
+| PX4 SITL | Flight simulation |
+| Gazebo Harmonic | Simulation environment |
+| QGroundControl | Flight telemetry monitoring |
+| ASTERIX | Surveillance message format demonstration |
+| UDP sockets | Local data communication |
+| HMAC-SHA256 | Message-integrity demonstration |
+| Wireshark | Network traffic analysis |
+| Ubuntu 24.04 / WSL 2 | Development environment |
+| Docker Desktop | Development environment support |
 
 ## Repository Structure
 
-- `radar_engine.py` — synthetic radar processing.
-- `target_tracker.py` — simulated target definitions.
-- `target_tracker_engine.py` — multi-target tracking.
-- `radar_integrated.py` — integrated radar dashboard.
-- `px4_receiver.py` — PX4 MAVLink receiver.
-- `iff/` — educational target identification.
-- `asterix/` — ASTERIX encoding, decoding, and UDP communication.
-- `interception_simulator.py` — offline scenario simulation.
-- `logs/` — recorded test evidence and graphs.
-- `requirements.txt` — Python dependencies.
+```text
+PX4-Radar-Simulation/
+│
+├── asterix/
+│   ├── cat048.py
+│   ├── cat062.py
+│   ├── security.py
+│   ├── secure_radar_sender.py
+│   ├── secure_udp_receiver.py
+│   ├── secure_udp_sender.py
+│   ├── udp_radar_sender.py
+│   ├── udp_receiver.py
+│   ├── udp_sender.py
+│   ├── fault_test.py
+│   ├── integration_test.py
+│   ├── security_test_sender.py
+│   └── tests/
+│
+├── iff/
+│   └── identification.py
+│
+├── radar_engine.py
+├── target_tracker.py
+├── target_tracker_engine.py
+├── radar_integrated.py
+├── radar_display.py
+├── radar_visualizer.py
+├── px4_receiver.py
+├── interception_simulator.py
+├── interception_display.py
+├── test_interception.py
+├── source_monitor_test.py
+├── consolidated_report.py
+├── generate_performance_graph.py
+├── requirements.txt
+└── README.md
+```
 
 ## Installation and Setup
 
-### 1. Open the project directory
+### Prerequisites
 
-Run `cd ~/PX4-Radar-Simulation` in Ubuntu.
+- Ubuntu 24.04 or a compatible Linux environment.
+- Python 3.12.
+- Git.
+- PX4 Autopilot and its compatible Gazebo Harmonic environment for SITL integration.
+- QGroundControl for optional telemetry monitoring.
 
-### 2. Activate the Python virtual environment
+### 1. Clone the repository
 
-Run `source .venv/bin/activate`.
+```bash
+git clone https://github.com/roguevader5421-commits/PX4-radar-simulation.git
+cd PX4-radar-simulation
+```
 
-### 3. Install Python dependencies
+### 2. Create a Python virtual environment
 
-Run `pip install -r requirements.txt`.
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
 
-## Starting PX4 SITL
+### 3. Install dependencies
 
-Open a separate Ubuntu terminal and run:
+```bash
+pip install -r requirements.txt
+```
 
-`cd ~/PX4-Autopilot`
+## Running the Simulation
 
-Then start the simulator with:
+### 1. Start PX4 SITL
 
-`GIT_SUBMODULES_ARE_EVIL=1 GZ_DISTRO=harmonic HEADLESS=1 make -j2 px4_sitl gz_x500`
+In a separate Ubuntu terminal:
 
-When PX4 reaches its `pxh>` prompt, start the telemetry stream with:
+```bash
+cd ~/PX4-Autopilot
 
-`mavlink start -u 14600 -o 14601 -t 127.0.0.1 -m onboard -r 100000`
+GIT_SUBMODULES_ARE_EVIL=1 GZ_DISTRO=harmonic HEADLESS=1 make -j2 px4_sitl gz_x500
+```
 
-## Starting the Integrated Dashboard
+At the PX4 `pxh>` prompt, start the local MAVLink telemetry stream:
 
-In another Ubuntu terminal, run:
+```text
+mavlink start -u 14600 -o 14601 -t 127.0.0.1 -m onboard -r 100000
+```
 
-`cd ~/PX4-Radar-Simulation`
+### 2. Start the integrated radar dashboard
 
-`source .venv/bin/activate`
+In another Ubuntu terminal:
 
-`python radar_integrated.py`
+```bash
+cd ~/PX4-Radar-Simulation
+source .venv/bin/activate
+python radar_integrated.py
+```
 
-## Testing
+The dashboard receives PX4 telemetry separately from the synthetic radar target simulation.
 
-Run the ASTERIX unit tests from the project directory with the virtual environment active:
+## Project Visuals
 
-`python -m unittest discover -s asterix/tests -v`
+### Integrated PX4 SITL and Synthetic Radar Dashboard
 
-The test suite covers selected CAT048 and CAT062 encoding and decoding functions.
+The dashboard combines PX4 SITL telemetry with synthetic radar detections, multi-target tracking, educational IFF classification, security monitoring, and offline scenario assessment. QGroundControl is shown alongside the dashboard.
 
-Additional offline tests demonstrate unexpected MAVLink source-ID detection, HMAC message-integrity verification, replay rejection, and simulated communication faults.
+![Integrated PX4 SITL and synthetic radar dashboard](docs/images/radar-dashboard-qgc.webp.png)
 
-## Security Features and Limitations
+### ASTERIX UDP Communication — Wireshark
 
-- HMAC-SHA256 is used to demonstrate message integrity.
-- Sequence numbers are used for basic replay detection.
-- Unexpected MAVLink source IDs are monitored using a simple allowlist.
-- The demonstration key is fixed and must not be used in production.
-- Replay state is held in memory and resets when the receiver restarts.
-- MAVLink source-ID monitoring is not cryptographic authentication.
-- Simulated packet loss and delay are not automatically detected in every case.
+Wireshark capture showing local UDP communication for the standard ASTERIX stream (port 50050) and the secured demonstration stream (port 50051).
 
-## Intended Use
+![ASTERIX UDP communication capture in Wireshark](docs/images/wireshark-asterix-udp.webp.png)
 
-This project is for academic simulation and defensive software testing. It does not control, interfere with, or neutralize real aircraft.
+### Security Performance
+
+![Security performance analysis](docs/images/security_performance.png)
+
+### ASTERIX Message Summary
+
+![ASTERIX message summary](docs/images/asterix_message_summary.png)
+
+## Testing and Validation
+
+### ASTERIX Unit Tests
+
+Run:
+
+```bash
+python -m unittest discover -s asterix/tests -v
+```
+
+Recorded result:
+
+| Test category | Tests passed |
+|---|---:|
+| CAT048 | 8 |
+| CAT062 | 10 |
+| **Total** | **18 / 18** |
+
+These tests validate the implemented encoding and decoding functions. Independent interoperability testing against a separate ASTERIX implementation remains future work.
+
+### Defensive Security Demonstrations
+
+The software includes offline demonstrations of:
+
+- HMAC message verification.
+- Rejection of modified or incorrectly authenticated messages.
+- Duplicate and older sequence-number rejection.
+- Simulated packet omission and delay.
+- Simulated communication corruption.
+- Unexpected MAVLink source-ID monitoring.
+
+A recorded communication fault test produced the following cumulative receiver counters:
+
+| Metric | Recorded value |
+|---|---:|
+| Authenticated packets | 31 |
+| HMAC failures | 3 |
+| Replay rejections | 5 |
+| CAT048 decoded | 19 |
+| CAT062 decoded | 12 |
+| Invalid ASTERIX messages | 0 |
+| Unknown categories | 0 |
+
+These are recorded demonstration counters, not a controlled benchmark or proof of production-grade security.
+
+### Network Analysis
+
+Wireshark and tcpdump were used to capture local UDP traffic for:
+
+- PX4 MAVLink telemetry.
+- Normal ASTERIX communication.
+- HMAC-protected demonstration messages.
+
+The captures were used to inspect packet flow, UDP ports, and message payload sizes.
+
+## Security Design and Limitations
+
+- HMAC-SHA256 demonstrates message-integrity verification.
+- Sequence numbers support basic replay detection.
+- Replay state is stored in memory and resets when the receiver restarts.
+- The demonstration key is fixed and is not suitable for production.
+- MAVLink source-ID monitoring is a basic allowlist check, not cryptographic sender authentication.
+- Simulated packet omission and delay are not automatically detected in every case.
+- The security demonstrations do not establish resistance to all network attacks.
 
 ## Technical Limitations
 
-- Radar signals, echoes, and target data are synthetically generated for simulation.
-- Target bearing is obtained from simulated target states rather than independently measured by the radar engine.
-- PX4 SITL telemetry is displayed as a separate telemetry marker and is not treated as an independently radar-detected target.
-- IFF-style FRIEND, UNKNOWN, and UNTRUSTED labels are educational simulated classifications.
-- ASTERIX CAT048 and CAT062 implementations support selected data items and are not claimed to be fully compliant with every part of the standard.
-- Interception results are offline mathematical simulation outcomes, not real-world interception capabilities.
+- Radar signals, echoes, noise, clutter, and target data are synthetically generated.
+- Bearing is obtained from simulated target states rather than independently measured by the radar engine.
+- PX4 SITL telemetry is displayed as a separate telemetry marker, not as an independently radar-detected target.
+- IFF-style classifications are educational simulations, not real identification or authentication.
+- ASTERIX support is limited to selected CAT048 and CAT062 data items.
+- Full ASTERIX standard compliance has not been established.
+- Interception outcomes are offline mathematical simulation results, not real-world engagement capabilities.
 - Projects 1 and 4 remain separate hardware demonstrations.
+
+## Future Improvements
+
+- Independent validation of ASTERIX messages using another implementation.
+- More comprehensive automated integration testing.
+- Improved radar detection and tracking performance evaluation.
+- Quantitative analysis of detection accuracy, false alarms, and tracking errors.
+- Improved communication-security design and persistent replay-state handling.
+- Expanded dashboard reporting and visualization.
+- Additional technical documentation and reproducible test evidence.
+
+## Intended Use
+
+This project is intended for academic research, engineering education, simulation, and defensive software testing.
+
+It is a laptop-based research simulation and is not an operational counter-drone defence system. It does not provide real-world drone detection, radio-frequency interference, unauthorized aircraft control, or physical neutralization capabilities.
+
+## Author and Repository
+
+**GitHub:** [roguevader5421-commits](https://github.com/roguevader5421-commits)
+
+**Repository:** [PX4-Radar-Simulation](https://github.com/roguevader5421-commits/PX4-radar-simulation)
+
+Contributions, technical feedback, and academic discussion are welcome.
